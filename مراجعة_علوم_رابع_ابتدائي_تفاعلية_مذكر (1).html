@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة علوم رابع ابتدائي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;font-family:'Tajawal',Arial,sans-serif;background:linear-gradient(135deg,#e0f7fa,#fff7e6);color:#1f2937;line-height:1.8}.wrap{max-width:950px;margin:auto;padding:18px}.hero{background:linear-gradient(135deg,#0ea5e9,#22c55e);color:white;border-radius:28px;padding:28px;text-align:center;box-shadow:0 15px 35px #0002;margin:15px 0}.hero h1{margin:0;font-size:2.1rem}.hero p{margin:8px 0 0;font-size:1.1rem}.info{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.chip{background:#fff;border:2px solid #e5e7eb;border-radius:18px;padding:12px 16px;flex:1;min-width:220px;box-shadow:0 6px 18px #0001}.card{background:#fff;border-radius:22px;padding:18px;margin:16px 0;box-shadow:0 8px 24px #0001;border:1px solid #eef2f7}.q-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.tag{background:#fee2e2;color:#b91c1c;padding:5px 12px;border-radius:999px;font-weight:800;font-size:.9rem}.q-title{font-weight:800;font-size:1.15rem;margin:8px 0 12px}.options{display:grid;gap:9px}.option{border:2px solid #e5e7eb;border-radius:15px;padding:11px 13px;cursor:pointer;background:#fafafa;transition:.2s}.option:hover{transform:translateY(-1px);border-color:#93c5fd}.option.selected{border-color:#2563eb;background:#dbeafe}.option.correct{border-color:#16a34a;background:#dcfce7}.option.wrong{border-color:#dc2626;background:#fee2e2}.feedback{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;font-weight:700}.feedback.ok{display:block;background:#dcfce7;color:#166534}.feedback.bad{display:block;background:#fff7ed;color:#9a3412}.actions{position:sticky;bottom:0;background:#ffffffdd;backdrop-filter:blur(8px);padding:14px;border-radius:22px;box-shadow:0 -8px 25px #0001;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}button{border:0;border-radius:14px;padding:12px 20px;font-family:inherit;font-weight:800;cursor:pointer;font-size:1rem}.primary{background:#2563eb;color:#fff}.secondary{background:#f3f4f6;color:#111827}.result{display:none;text-align:center;background:white;border-radius:25px;padding:25px;margin:18px 0;box-shadow:0 10px 30px #0002}.result h2{font-size:2rem;margin:0;color:#16a34a}.review{font-size:.95rem;color:#475569;margin-top:6px}.footer{text-align:center;color:#64748b;margin:18px}.student{width:100%;border:2px solid #e5e7eb;border-radius:16px;padding:13px;font-family:inherit;font-size:1rem;margin-top:10px}
+</style>
+</head><body><div class="wrap">
+<section class="hero"><h1>مراجعة علوم رابع ابتدائي</h1><p>اختبار إلكتروني تفاعلي مع تصحيح فوري</p><input class="student" id="studentName" placeholder="اكتب اسم الطالب هنا — اختياري"></section>
+<div class="info"><div class="chip">📚 عدد الأسئلة: <b>٢٥</b></div><div class="chip">✅ النوع: اختيار من متعدد + صح وخطأ</div><div class="chip">🌟 إعداد: <b>الأستاذة مها الحارثي</b></div></div>
+<div id="quiz"></div>
+<div class="actions"><button class="primary" onclick="finishQuiz()">إنهاء الاختبار وإظهار النتيجة</button><button class="secondary" onclick="resetQuiz()">إعادة المحاولة</button></div>
+<div id="result" class="result"></div><div class="footer">بالتوفيق يا بطل العلوم 🌿</div></div>
+<script>
+const questions = [
+{t:'عدد أنواع الصخور هو:', type:'اختيار من متعدد', o:['نوعان','ثلاثة أنواع','أربعة أنواع','خمسة أنواع'], a:1, f:'أنواع الصخور: نارية، رسوبية، متحولة.'},
+{t:'أي مما يأتي من أنواع الصخور؟', type:'اختيار من متعدد', o:['صخور نارية','صخور خشبية','صخور زجاجية','صخور مائية'], a:0, f:'الصخور النارية من الأنواع الأساسية للصخور.'},
+{t:'من أمثلة المعادن:', type:'اختيار من متعدد', o:['الألماس','القطن','الخشب','البلاستيك'], a:0, f:'الألماس من المعادن.'},
+{t:'من خصائص المعادن:', type:'اختيار من متعدد', o:['اللون والقساوة والبريق والمخدش','الطول والعرض والارتفاع','الرائحة والطعم','السرعة والزمن'], a:0, f:'تُميَّز المعادن بعدة خصائص منها اللون والقساوة والبريق والمخدش.'},
+{t:'أكبر تجمع للماء المالح هو:', type:'اختيار من متعدد', o:['الأنهار','البحيرات العذبة','المحيطات والبحار','المياه الجوفية'], a:2, f:'المحيطات والبحار أكبر تجمع للماء المالح.'},
+{t:'أكبر تجمع للماء العذب يوجد في:', type:'اختيار من متعدد', o:['القمم الجليدية والكتل الثلجية','المحيطات','البحار','الرمال'], a:0, f:'توجد كميات كبيرة من الماء العذب في القمم الجليدية والكتل الثلجية.'},
+{t:'ماذا ينتج من دوران الأرض حول محورها؟', type:'اختيار من متعدد', o:['الفصول الأربعة','تعاقب الليل والنهار','أطوار القمر','الخسوف'], a:1, f:'دوران الأرض حول محورها يسبب تعاقب الليل والنهار.'},
+{t:'سبب حدوث الفصول الأربعة هو:', type:'اختيار من متعدد', o:['ميل محور الأرض ودورانها حول الشمس','دوران القمر حول الأرض فقط','هطول المطر','حركة الرياح'], a:0, f:'الفصول تحدث بسبب ميل محور الأرض ودوران الأرض حول الشمس.'},
+{t:'مدة دورة القمر الكاملة حول الأرض تقريبًا:', type:'اختيار من متعدد', o:['٧ أيام','١٤ يومًا','٢٩ يومًا أي ما يعادل شهرًا تقريبًا','٣٦٥ يومًا'], a:2, f:'تستغرق دورة القمر حول الأرض ٢٩ يومًا تقريبًا.'},
+{t:'أول طور من أطوار القمر هو:', type:'اختيار من متعدد', o:['البدر','المحاق','الأحدب الأخير','الهلال الأخير'], a:1, f:'يبدأ ترتيب الأطوار بالمحاق.'},
+{t:'من أطوار القمر:', type:'اختيار من متعدد', o:['التربيع الأول','الترسيب','الاحتكاك','المخدش'], a:0, f:'التربيع الأول أحد أطوار القمر.'},
+{t:'المغناطيس جسم له مجال مغناطيسي يجذب:', type:'اختيار من متعدد', o:['الحديد','الخشب','الورق','البلاستيك'], a:0, f:'المغناطيس يجذب الحديد.'},
+{t:'للمغناطيس قطبان هما:', type:'اختيار من متعدد', o:['شرقي وغربي','شمالي وجنوبي','علوي وسفلي','داخلي وخارجي'], a:1, f:'قطبا المغناطيس هما الشمالي والجنوبي.'},
+{t:'عند التقاء قطبين متشابهين يحدث:', type:'اختيار من متعدد', o:['تجاذب','تنافر','ذوبان','تبخر'], a:1, f:'الأقطاب المتشابهة تتنافر.'},
+{t:'عند التقاء قطبين مختلفين يحدث:', type:'اختيار من متعدد', o:['تجاذب','تنافر','ترشيح','ترسيب'], a:0, f:'الأقطاب المختلفة تتجاذب.'},
+{t:'الدائرة الكهربائية هي:', type:'اختيار من متعدد', o:['مسار مغلق يسري فيه التيار الكهربائي','مقدار الكتلة في وحدة حجم واحدة','قوة تعيق الحركة','الماء المخزون بين الصخور'], a:0, f:'الدائرة الكهربائية مسار مغلق للتيار الكهربائي.'},
+{t:'قوة الاحتكاك هي قوة:', type:'اختيار من متعدد', o:['تعيق حركة الأجسام بسبب تلامس السطوح','تجذب الحديد فقط','تقيس الزمن','تكوّن الصخور'], a:0, f:'الاحتكاك يعيق حركة الأجسام عند تلامس السطوح.'},
+{t:'من طرق فصل مكونات المخلوط:', type:'اختيار من متعدد', o:['الترسيب والترشيح والمغناطيس','التبخر فقط','الدفع والسحب','الليل والنهار'], a:0, f:'من طرق فصل المخاليط: الترسيب، الترشيح، استخدام المغناطيس.'},
+{t:'من المواد الموصلة للحرارة:', type:'اختيار من متعدد', o:['الألومنيوم والكروم والحديد','الخشب والبلاستيك والصوف','الورق والقماش','الفلين والصوف'], a:0, f:'المعادن غالبًا توصل الحرارة مثل الألومنيوم والحديد.'},
+{t:'من المواد العازلة للحرارة:', type:'اختيار من متعدد', o:['الخشب والبلاستيك والصوف','الحديد والألومنيوم','النحاس والكروم','الماء المالح'], a:0, f:'الخشب والبلاستيك والصوف مواد عازلة للحرارة.'},
+{t:'أنواع القوى تعني كل عملية:', type:'اختيار من متعدد', o:['دفع أو سحب','ترسيب فقط','تلون فقط','دوران فقط'], a:0, f:'القوة تكون دفعًا أو سحبًا.'},
+{t:'يحدث خسوف القمر عندما:', type:'اختيار من متعدد', o:['تقع الأرض بين الشمس والقمر','يقع القمر بين الشمس والأرض','يدور القمر حول نفسه','تسقط الأمطار'], a:0, f:'في خسوف القمر تكون الأرض بين الشمس والقمر.'},
+{t:'يحدث كسوف الشمس عندما:', type:'اختيار من متعدد', o:['يقع القمر بين الشمس والأرض','تقع الأرض بين الشمس والقمر','تكون الصخور متحولة','تتحرك الرياح'], a:0, f:'في كسوف الشمس يقع القمر بين الشمس والأرض.'},
+{t:'وحدة قياس القوة هي:', type:'اختيار من متعدد', o:['نيوتن','متر','لتر','كيلوجرام'], a:0, f:'تقاس القوة بوحدة نيوتن.'},
+{t:'أكبر كوكب في المجموعة الشمسية هو:', type:'اختيار من متعدد', o:['عطارد','الأرض','المشتري','المريخ'], a:2, f:'المشتري هو أكبر كوكب في المجموعة الشمسية.'}
+];
+const letters=['أ','ب','ج','د']; let answers=Array(questions.length).fill(null);
+function render(){document.getElementById('quiz').innerHTML=questions.map((q,i)=>`<div class="card" id="q${i}"><div class="q-head"><span class="tag">${q.type}</span><b>السؤال ${toAr(i+1)}</b></div><div class="q-title">${q.t}</div><div class="options">${q.o.map((op,j)=>`<div class="option" onclick="choose(${i},${j})" id="o${i}_${j}">${letters[j]}) ${op}</div>`).join('')}</div><div class="feedback" id="f${i}"></div></div>`).join('')}
+function choose(i,j){answers[i]=j; let q=questions[i]; q.o.forEach((_,k)=>document.getElementById(`o${i}_${k}`).className='option'); document.getElementById(`o${i}_${j}`).classList.add('selected'); let fb=document.getElementById(`f${i}`); if(j===q.a){document.getElementById(`o${i}_${j}`).classList.add('correct'); fb.className='feedback ok'; fb.innerHTML='✅ إجابة صحيحة — '+q.f;}else{document.getElementById(`o${i}_${j}`).classList.add('wrong'); document.getElementById(`o${i}_${q.a}`).classList.add('correct'); fb.className='feedback bad'; fb.innerHTML='❌ الإجابة الصحيحة: '+q.o[q.a]+'<br>💡 '+q.f;}}
+function finishQuiz(){let score=answers.reduce((s,a,i)=>s+(a===questions[i].a?1:0),0);let name=document.getElementById('studentName').value.trim();let pct=Math.round(score/questions.length*100);let msg=pct>=90?'ممتاز جدًا 🌟':pct>=70?'جيد جدًا 👍':'راجع الأسئلة مرة أخرى 💪';let r=document.getElementById('result');r.style.display='block';r.innerHTML=`<h2>${msg}</h2><p>${name?name+' — ':''}درجتك: <b>${toAr(score)}</b> من <b>${toAr(questions.length)}</b> (${toAr(pct)}٪)</p><p class="review">تظهر الإجابات الصحيحة والتغذية الراجعة تحت كل سؤال.</p>`; r.scrollIntoView({behavior:'smooth'});}
+function resetQuiz(){answers=Array(questions.length).fill(null);document.getElementById('result').style.display='none';render();window.scrollTo({top:0,behavior:'smooth'});} 
+function toAr(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
+render();
+</script></body></html>
